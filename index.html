@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html
+lang="ar"
+dir="rtl">
+<head>
+<meta
+charset="UTF-8">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>
+Code Network
+</title>
+<style>
+body
+{
+font-family: Arial;
+margin: 0;
+background: #f2f2f2;
+text-align: center;
+}
+header
+{
+background: #6a11cb;
+color: white;
+padding: 30px 15px;
+}
+header h1
+{
+margin: 0;
+font-size: 32px;
+}
+header p
+{
+font-size: 18px;
+}
+.main
+{
+padding: 20px;
+}
+.card
+{
+background: white;
+padding: 20px;
+margin: 15px auto;
+max-width: 600px;
+border-radius: 15px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+button
+{
+padding: 12px 25px;
+background: #6a11cb;
+color: white;
+border: none;
+border-radius: 10px;
+font-size: 16px;
+cursor: pointer;
+margin: 5px;
+}
+button.back
+{
+background: #333;
+}
+.lesson
+{
+background: #f9f9ff;
+padding: 15px;
+border-radius: 10px;
+margin: 10px 0;
+text-align: right;
+}
+.lesson h3
+{
+color: #6a11cb;
+}
+pre
+{
+background: #222;
+color: #0f0;
+padding: 12px;
+border-radius: 10px;
+text-align: left;
+direction: ltr;
+overflow: auto;
+}
+.hidden
+{
+display: none;
+}
+input
+{
+padding: 12px;
+width: 80%;
+max-width: 300px;
+border-radius: 10px;
+border: 1px solid #ccc;
+font-size: 16px;
+text-align: center;
+}
+.cert
+{
+background: white;
+border: 3px solid #6a11cb;
+padding: 30px;
+margin: 20px auto;
+max-width: 500px;
+border-radius: 15px;
+display: none;
+}
+#nameModal
+{
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.85);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 9999;
+padding: 15px;
+}
+#nameModal .box
+{
+background: white;
+padding: 30px 20px;
+border-radius: 20px;
+max-width: 420px;
+width: 100%;
+}
+#nameModal h2
+{
+color: #6a11cb;
+margin: 0 0 10px 0;
+}
+#nameModal p
+{
+color: #555;
+}
+#nameError
+{
+color: red;
+display: none;
+font-weight: bold;
+margin-top: 10px;
+}
+#visitorCount
+{
+background: white;
+color: #6a11cb;
+display: inline-block;
+padding: 8px 18px;
+border-radius: 20px;
+font-weight: bold;
+margin-top: 12px;
+font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+<div
+id="nameModal">
+<div
+class="box">
+<h2>
+أهلا بيك في Code Network 🚀
+</h2>
+<p>
+عشان تبدأ، اكتب اسمك ثلاثي
+</p>
+<p
+style="font-size:14px;">
+مثال: محمد أحمد علي
+</p>
+<input
+id="fullNameInput"
+type="text"
+placeholder="اكتب اسمك الثلاثي هنا">
+<br>
+<br>
+<button
+onclick="saveName()">
+دخول للموقع
+</button>
+<p
+id="nameError">
+لازم تكتب اسمك ثلاثي، يعني 3 أسماء زي: محمد أحمد علي
+</p>
+</div>
+</div>
+
+<header>
+<h1>
+أهلا بيك في Code Network 🚀
+</h1>
+<p
+id="welcomeText">
+عايز تتعلم بلغة ايه؟
+</p>
+<p>
+7 كورسات - اختار وابدأ
+</p>
+<p
+id="visitorCount">
+👀 عدد اللي دخلوا الموقع: جاري التحميل...
+</p>
+</header>
+
+<div
+class="main"
+id="home">
+
+<div
+class="card">
+<h2>
+🐍 Python
+</h2>
+<p>
+اتعلم بايثون من الصفر
+</p>
+<button
+onclick="openCourse('python')">
+ابدأ Python
+</button>
+</div>
+
+<div
+class="card">
+<h2>
+🌐 HTML & CSS
+</h2>
+<p>
+اعمل موقعك الاول
+</p>
+<button
+onclick="openCourse('html')">
+ابدأ HTML
+</button>
+</div>
+
+<div
+class="card">
+<h2>
+💛 JavaScript
+</h2>
+<p>
+خلي موقعك تفاعلي
+</p>
+<button
+onclick="openCourse('js')">
+ابدأ JavaScript
+</button>
+</div>
+
+<div
+class="card">
+<h2>
+⚡ C++
+</h2>
+<p>
+لغة قوية - العاب وبرامج
+</p>
+<button
+onclick="openCourse('cpp')">
+ابدأ C++
+</button>
+</div>
+
+<div
+class="card">
+<h2>
+☕ Java
+</h2>
+<p>
+تطبيقات اندرويد وبرامج
+</p>
+<button
+onclick="openCourse('java')">
+ابدأ Java
+</button>
+</div>
+
+<div
+class="card">
+<h2>
+💜 C#
+</h2>
+<p>
+العاب Unity وبرامج ويندوز
+</p>
+<button
+onclick="openCourse('csharp')">
+ابدأ C#
+</button>
+</div>
+
+<div
+class="card">
+<h2>
+🌐 الشبكات Networks
+</h2>
+<p>
+اتعلم اساسيات الشبكات والانترنت
+</p>
+<button
+onclick="openCourse('networks')">
+ابدأ الشبكات
+</button>
+</div>
+
+</div>
+
+<div
+class="main hidden"
+id="course-python">
+<div
+class="card">
+<h2>
+🐍 كورس Python
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: طباعة
+</h3>
+<pre>
+print("Hello World")
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: متغيرات
+</h3>
+<pre>
+name = "Mohamed"
+print(name)
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: If
+</h3>
+<pre>
+age = 16
+if age >= 15:
+    print("تقدر تتعلم")
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: Loop
+</h3>
+<pre>
+for i in range(5):
+    print("بحب البرمجة")
+</pre>
+</div>
+<button
+onclick="finishCourse('Python')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="course-html">
+<div
+class="card">
+<h2>
+🌐 كورس HTML
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: هيكل
+</h3>
+<pre>
+&lt;h1&gt;اهلا&lt;/h1&gt;
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: لينك وصورة
+</h3>
+<pre>
+&lt;a href="https://google.com"&gt;دوس&lt;/a&gt;
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: CSS
+</h3>
+<pre>
+h1 {
+  color: purple;
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: زرار
+</h3>
+<pre>
+&lt;button&gt;دوس عليا&lt;/button&gt;
+</pre>
+</div>
+<button
+onclick="finishCourse('HTML & CSS')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="course-js">
+<div
+class="card">
+<h2>
+💛 كورس JavaScript
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: تنبيه
+</h3>
+<pre>
+alert("اهلا بيك!");
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: دالة
+</h3>
+<pre>
+function sayHi(){
+  alert("اهلا");
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: تغيير لون
+</h3>
+<pre>
+document.body.style.background = "lightblue";
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: عداد
+</h3>
+<pre>
+let count = 0;
+function add(){
+  count++;
+  alert(count);
+}
+</pre>
+</div>
+<button
+onclick="finishCourse('JavaScript')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="course-cpp">
+<div
+class="card">
+<h2>
+⚡ كورس C++
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: اول برنامج
+</h3>
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+int main(){
+ cout << "Hello World";
+ return 0;
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: متغيرات
+</h3>
+<pre>
+int age = 16;
+string name = "Mohamed";
+cout << name;
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: If
+</h3>
+<pre>
+if(age >= 15){
+ cout << "تقدر تتعلم";
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: Loop
+</h3>
+<pre>
+for(int i=0; i<5; i++){
+ cout << "بحب البرمجة";
+}
+</pre>
+</div>
+<button
+onclick="finishCourse('C++')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="course-java">
+<div
+class="card">
+<h2>
+☕ كورس Java
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: اول برنامج
+</h3>
+<pre>
+public class Main{
+ public static void main(String[] args){
+  System.out.println("Hello World");
+ }
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: متغيرات
+</h3>
+<pre>
+int age = 16;
+String name = "Mohamed";
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: If
+</h3>
+<pre>
+if(age >= 15){
+ System.out.println("تقدر تتعلم");
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: Loop
+</h3>
+<pre>
+for(int i=0; i<5; i++){
+ System.out.println("بحب البرمجة");
+}
+</pre>
+</div>
+<button
+onclick="finishCourse('Java')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="course-csharp">
+<div
+class="card">
+<h2>
+💜 كورس C#
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: اول برنامج
+</h3>
+<pre>
+Console.WriteLine("Hello World");
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: متغيرات
+</h3>
+<pre>
+int age = 16;
+string name = "Mohamed";
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: If
+</h3>
+<pre>
+if(age >= 15){
+ Console.WriteLine("تقدر تتعلم");
+}
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: Loop
+</h3>
+<pre>
+for(int i=0; i<5; i++){
+ Console.WriteLine("بحب البرمجة");
+}
+</pre>
+</div>
+<button
+onclick="finishCourse('C#')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="course-networks">
+<div
+class="card">
+<h2>
+🌐 كورس الشبكات
+</h2>
+<div
+class="lesson">
+<h3>
+الدرس 1: يعني ايه شبكة؟
+</h3>
+<p>
+الشبكة هي جهازين او اكتر متوصلين ببعض عشان يبعتوا لبعض بيانات، زي الموبايل والراوتر.
+</p>
+<pre>
+موبايل -> راوتر -> انترنت
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 2: يعني ايه IP؟
+</h3>
+<p>
+الـ IP هو عنوان جهازك على النت، زي عنوان بيتك بالظبط.
+</p>
+<pre>
+192.168.1.1
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 3: الواي فاي والراوتر
+</h3>
+<p>
+الراوتر هو اللي بيوزع النت على الاجهزة، والواي فاي هو الطريقة اللاسلكية اللي بتوصل بيها.
+</p>
+<pre>
+Router = موزع النت
+WiFi = اتصال لاسلكي
+</pre>
+</div>
+<div
+class="lesson">
+<h3>
+الدرس 4: ازاي تحمي شبكتك؟
+</h3>
+<p>
+1- اعمل باسورد قوي للواي فاي
+</p>
+<p>
+2- متدوسش على اي لينك غريب
+</p>
+<p>
+3- حدث الراوتر بتاعك
+</p>
+</div>
+<button
+onclick="finishCourse('Networks - الشبكات')">
+خلصت - خد شهادتك 🎓
+</button>
+<br>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع
+</button>
+</div>
+</div>
+
+<div
+class="main hidden"
+id="certificate-section">
+<div
+class="card">
+<h2>
+🎓 احصل على شهادتك
+</h2>
+<p>
+مبروك! خلصت الكورس
+</p>
+<p
+id="selectedCourse"
+style="color:#6a11cb; font-weight:bold;">
+</p>
+<p>
+اسمك اللي هيظهر في الشهادة:
+</p>
+<p
+id="displayNameInCert"
+style="font-size:20px; font-weight:bold; color:#000;">
+</p>
+<button
+onclick="showCertificate()">
+عرض الشهادة
+</button>
+<div
+id="certificate"
+class="cert">
+<h1
+style="color:#6a11cb; margin:0;">
+Code Network
+</h1>
+<p>
+شهادة إتمام
+</p>
+<h2
+id="certName"
+style="font-size:28px;">
+اسم الطالب
+</h2>
+<p>
+أتم بنجاح كورس
+<b
+id="certCourse">
+Python
+</b>
+</p>
+<p
+id="certDate">
+</p>
+<p>
+⭐ مبروك ⭐
+</p>
+<button
+onclick="window.print()"
+style="background:#000;">
+تحميل / طباعة الشهادة
+</button>
+</div>
+<br>
+<button
+class="back"
+onclick="goHome()">
+رجوع للرئيسية
+</button>
+</div>
+</div>
+
+<footer>
+<p>
+Code Network - اتعلم برمجة بالعربي ❤️
+</p>
+</footer>
+
+<script>
+let currentCourse = "";
+let studentFullName = localStorage.getItem("studentFullName") || "";
+
+function checkNameOnLoad()
+{
+  if(studentFullName && studentFullName.trim().split(/\s+/).length >= 3)
+  {
+    document.getElementById('nameModal').style.display = 'none';
+    document.getElementById('welcomeText').innerText = "أهلا بيك يا " + studentFullName + " ❤️ عايز تتعلم بلغة ايه؟";
+  }
+  else
+  {
+    document.getElementById('nameModal').style.display = 'flex';
+  }
+}
+
+function saveName()
+{
+  let name = document.getElementById('fullNameInput').value.trim();
+  name = name.replace(/\s+/g, ' ');
+  let parts = name.split(' ');
+  if(parts.length < 3 || parts[0].length < 2 || parts[1].length < 2 || parts[2].length < 2)
+  {
+    document.getElementById('nameError').style.display = 'block';
+    return;
+  }
+  studentFullName = name;
+  localStorage.setItem("studentFullName", name);
+  document.getElementById('nameModal').style.display = 'none';
+  document.getElementById('welcomeText').innerText = "أهلا بيك يا " + name + " ❤️ عايز تتعلم بلغة ايه؟";
+  alert("أهلا بيك يا " + name + " 🎉");
+}
+
+function openCourse(id)
+{
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('course-python').classList.add('hidden');
+  document.getElementById('course-html').classList.add('hidden');
+  document.getElementById('course-js').classList.add('hidden');
+  document.getElementById('course-cpp').classList.add('hidden');
+  document.getElementById('course-java').classList.add('hidden');
+  document.getElementById('course-csharp').classList.add('hidden');
+  document.getElementById('course-networks').classList.add('hidden');
+  document.getElementById('certificate-section').classList.add('hidden');
+  document.getElementById('course-'+id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function goHome()
+{
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('course-python').classList.add('hidden');
+  document.getElementById('course-html').classList.add('hidden');
+  document.getElementById('course-js').classList.add('hidden');
+  document.getElementById('course-cpp').classList.add('hidden');
+  document.getElementById('course-java').classList.add('hidden');
+  document.getElementById('course-csharp').classList.add('hidden');
+  document.getElementById('course-networks').classList.add('hidden');
+  document.getElementById('certificate-section').classList.add('hidden');
+  window.scrollTo(0,0);
+}
+function finishCourse(course)
+{
+  currentCourse = course;
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('course-python').classList.add('hidden');
+  document.getElementById('course-html').classList.add('hidden');
+  document.getElementById('course-js').classList.add('hidden');
+  document.getElementById('course-cpp').classList.add('hidden');
+  document.getElementById('course-java').classList.add('hidden');
+  document.getElementById('course-csharp').classList.add('hidden');
+  document.getElementById('course-networks').classList.add('hidden');
+  document.getElementById('certificate-section').classList.remove('hidden');
+  document.getElementById('selectedCourse').innerText = "الكورس اللي خلصته: " + course;
+  document.getElementById('displayNameInCert').innerText = studentFullName;
+  window.scrollTo(0,0);
+}
+function showCertificate()
+{
+  if(!studentFullName)
+  {
+    alert("اكتب اسمك الاول");
+    checkNameOnLoad();
+    return;
+  }
+  document.getElementById('certName').innerText = studentFullName;
+  document.getElementById('certCourse').innerText = currentCourse;
+  document.getElementById('certDate').innerText = new Date().toLocaleDateString('ar-EG');
+  document.getElementById('certificate').style.display = 'block';
+  document.getElementById('certificate').scrollIntoView({behavior:'smooth'});
+}
+
+// عداد الزوار - بيزيد 1 مع كل دخول
+fetch('https://api.countapi.xyz/hit/codenetwork-mohamed-2026/visits')
+.then(function(res){ return res.json(); })
+.then(function(data){
+  document.getElementById('visitorCount').innerText = "👀 عدد اللي دخلوا الموقع: " + data.value + " واحد";
+})
+.catch(function(){
+  // لو النت ضعيف او الموقع بتاع العداد وقع، بنخفي الرسالة
+  document.getElementById('visitorCount').innerText = "👀 أهلا بيك في Code Network";
+});
+
+checkNameOnLoad();
+</script>
+
+</body>
+</html>
