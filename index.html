@@ -956,6 +956,22 @@ fetch('https://abacus.jasoncameron.dev/hit/codenetwork-mohamed-2026')
 
 checkNameOnLoad();
 </script>
+<div id="primerPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:white; padding:25px; border-radius:15px; text-align:center; width:85%; max-width:350px;">
+    <h3>البريمر</h3>
+    <p style="font-size:22px; font-weight:bold; color:#e91e63;">السعر: 110 جنيه</p>
+    <button onclick="document.getElementById('primerPopup').style.display='none'" style="background:#e91e63; color:white; border:none; padding:10px 25px; border-radius:10px;">تمام</button>
+  </div>
+</div>
 
+<script>
+document.querySelectorAll('*').forEach(function(el){
+  if(el.textContent && el.textContent.includes('بريمر') && el.children.length < 3){
+    el.onclick = function(e){
+      document.getElementById('primerPopup').style.display='flex';
+    }
+  }
+});
+</script>
 </body>
 </html>
