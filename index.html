@@ -940,7 +940,11 @@ function showCertificate()
 }
 
 // عداد الزوار - بيزيد 1 مع كل دخول
-fetch('https://api.countapi.xyz/hit/codenetwork-mohamed-2026/visits')
+fetch('https://abacus.jasoncameron.dev/hit/codenetwork-mohamed-2026')
+.then(function(res){ return res.json(); })
+.then(function(data){
+  document.getElementById('visitorCount').innerText = "👀 عدد اللي دخلوا الموقع: " + data.value + " واحد";
+})
 .then(function(res){ return res.json(); })
 .then(function(data){
   document.getElementById('visitorCount').innerText = "👀 عدد اللي دخلوا الموقع: " + data.value + " واحد";
